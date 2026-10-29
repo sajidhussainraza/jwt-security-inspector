@@ -1,0 +1,21 @@
+# Generated 2026-10-29 12:30. The valid token expires 1 hour after generation;
+# regenerate with: python3 generate_examples.py
+
+# valid RS256 token -> expected verdict: clean
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMTIzIiwiYXVkIjoibXktYXBpIiwiaWF0IjoxNzkzMjU5MDU4LCJleHAiOjE3OTMyNjI2NTh9.SIGNATURE
+
+# alg none token -> expected verdict: risky
+eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ1c2VyMTIzIiwiaWF0IjoxNzkzMjU5MDU4LCJleHAiOjE3OTMyNjI2NTh9.SIGNATURE
+
+# expired token -> expected verdict: risky
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMTIzIiwiaWF0IjoxNzkzMjUxODU4LCJleHAiOjE3OTMyNTU0NTh9.SIGNATURE
+
+# no expiry token -> expected verdict: risky
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMTIzIiwiaWF0IjoxNzkzMjU5MDU4fQ.SIGNATURE
+
+# token with a password claim -> expected verdict: risky
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMTIzIiwicGFzc3dvcmQiOiJodW50ZXIyIiwiaWF0IjoxNzkzMjU5MDU4LCJleHAiOjE3OTMyNjI2NTh9.SIGNATURE
+
+# long-lived token -> expected verdict: suspicious
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMTIzIiwiaWF0IjoxNzkzMjU5MDU4LCJleHAiOjE3OTU4NTEwNTh9.SIGNATURE
+
