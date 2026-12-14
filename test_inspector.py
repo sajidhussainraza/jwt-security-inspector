@@ -71,5 +71,9 @@ def main():
     return 0 if all(checks) else 1
 
 
+def test_inspector_self_checks():
+    assert main() == 0
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
